@@ -1,0 +1,131 @@
+﻿@startuml
+class BulletScript {
+    + decalHitWall : GameObject
+    + decalHitGlass : GameObject
+    + decalHitConcrete : GameObject
+    + decalHitGround : GameObject
+    + floatInfrontOfWall : float
+    + bloodEffect : GameObject
+    + decalHitBlood : GameObject
+    + ignoreLayer : LayerMask
+}
+class DestroyAfterTimeParticle {
+}
+class GunInventory {
+    + currentGun : GameObject
+    - currentHAndsAnimator : Animator
+    + icons : Texture[]
+    + switchWeaponCooldown : float
+    + beginPosition : Vector2
+    + size : Vector2
+    + weaponChanging : AudioSource
+    + DeadMethod() : void
+    - position_x(var : float) : float
+    - position_y(var : float) : float
+    - size_x(var : float) : float
+    - size_y(var : float) : float
+    - vec2(_vec2 : Vector2) : Vector2
+}
+class GunScript {
+    + currentStyle : GunStyles
+    + mls : MouseLookScript
+    + ammo : GameObject
+    - player : Transform
+    - cameraComponent : Camera
+    - gunPlaceHolder : Transform
+    - pmS : PlayerMovementScript
+    + currentGunPosition : Vector3
+    + restPlacePosition : Vector3
+    + aimPlacePosition : Vector3
+    + reloading : bool
+    - gunPosVelocity : Vector3
+    - cameraZoomVelocity : float
+    - secondCameraZoomVelocity : float
+    - gunFollowTimeVelocity : Vector2
+    + meeleAttack : bool
+    + aiming : bool
+    - velV : Vector3
+    + mainCamera : Transform
+    - secondCamera : Camera
+    - velocityGunRotate : Vector2
+    - rotationLastY : float
+    - rotationDeltaY : float
+    - angularVelocityY : float
+    - rotationLastX : float
+    - rotationDeltaX : float
+    - angularVelocityX : float
+    - currentRecoilZPos : float
+    - currentRecoilXPos : float
+    - currentRecoilYPos : float
+    + bulletSpawnPlace : GameObject
+    + bullet : GameObject
+    + roundsPerSecond : float
+    - waitTillNextFire : float
+    + gunPrecision : float
+    + muzzelFlash : GameObject[]
+    + muzzelSpawn : GameObject
+    - holdFlash : GameObject
+    - holdSmoke : GameObject
+    + reloadChangeBulletsTime : float
+    + HUD_bullets : TextMesh
+    + expandValues_crosshair : Vector2
+    + handsAnimator : Animator
+    + RecoilMath() : void
+    - ShootMethod() : void
+    - position_x(var : float) : float
+    - position_y(var : float) : float
+    - size_x(var : float) : float
+    - size_y(var : float) : float
+    - vec2(_vec2 : Vector2) : Vector2
+}
+class MouseLookScript {
+    + myCamera : Transform
+    + timer : float
+    + int_timer : int
+    + zRotation : float
+    + wantedZ : float
+    + timerToRotateZ : float
+    + wantedYRotation : float
+    + currentYRotation : float
+    + wantedCameraXRotation : float
+    + currentCameraXRotation : float
+    - velocityGunFollow : Vector2
+    + weapon : GameObject
+    - gun : GunScript
+}
+class PlayerMovementScript {
+    + currentSpeed : float
+    + cameraMain : Transform
+    + cameraPosition : Vector3
+    - slowdownV : Vector3
+    - horizontalMovement : Vector2
+    + grounded : bool
+    - meleeAttack_cooldown : float
+    - currentWeapo : string
+    - ignoreLayer : LayerMask
+    + bulletSpawn : Transform
+    + HUD_Health : TextMesh
+    + mls : MouseLookScript
+    + bloodEffect : GameObject
+    - myBloodEffect : GameObject
+    + _jumpSound : AudioSource
+    + _freakingZombiesSound : AudioSource
+    + _hitSound : AudioSource
+    + _walkSound : AudioSource
+    + _runSound : AudioSource
+    + _dieSound : AudioSource
+    - RayCastGrounded() : bool
+    + TakeDamage(damage : float) : void
+    - RaycastForMeleeAttacks() : void
+}
+MonoBehaviour <|-- BulletScript
+MonoBehaviour <|-- DestroyAfterTimeParticle
+MonoBehaviour <|-- GunInventory
+MonoBehaviour <|-- GunScript
+MonoBehaviour <|-- MouseLookScript
+MonoBehaviour <|-- PlayerMovementScript
+GunScript --> MouseLookScript : field
+GunScript --> PlayerMovementScript : field
+MouseLookScript --> GunScript : field
+PlayerMovementScript --> MouseLookScript : field
+@enduml

@@ -1,0 +1,102 @@
+﻿@startuml
+class Ammo {
+    + myPlayer : GunScript
+    - OnTriggerEnter(myCollider : Collider) : void
+}
+class ButtonOutlineColorChanger {
+    + outline : Outline
+    + OnPointerEnter(eventData : PointerEventData) : void
+    + OnPointerExit(eventData : PointerEventData) : void
+}
+class Car {
+    - OnTriggerEnter(other : Collider) : void
+    - ShowFuelMessage(addedFuel : float) : void
+}
+class CarController {
+}
+class DamageRedEffectHDRP {
+    + volume : Volume
+    - currentHealth : float
+    - vignette : Vignette
+    - playerMovement : PlayerMovementScript
+    + TakeDamage(damageAmount : float) : void
+    + Heal(healAmount : float) : void
+}
+class EndSecondLevel {
+    - OnTriggerEnter(other : Collider) : void
+}
+class FuelStorage {
+    - Awake() : void
+    + HasCanister() : bool
+    + AddFuel(amount : float) : void
+    + SetFuel(amount : float) : void
+    + UseFuel(amount : float) : bool
+    + GetFuelAmount() : float
+}
+class GameManager {
+    + blackScreen : Image
+    + startLevelText : Text
+    + endLevelText : Text
+    + gameOverText : Text
+    + pauseMenu : GameObject
+    + resumeButton : Button
+    + exitButton : Button
+    + nextLevel : string
+    + EndLevel() : void
+    + GameOver() : void
+    + ResumeGame() : void
+    + ExitToMainMenu() : void
+    - OnDisable() : void
+}
+class GasCanister {
+    + GasMessage : Text
+    - GasCount : float
+    - OnTriggerEnter(other : Collider) : void
+}
+class MainMenu {
+    + startButton : Button
+    + continueButton : Button
+    + exitButton : Button
+}
+class PauseMenu {
+    + ResumeButton() : void
+    + ExitButton() : void
+}
+class Tablet {
+    + myPlayer : PlayerMovementScript
+    - OnTriggerEnter(myCollider : Collider) : void
+}
+class TimeTrial {
+    - timer : float
+    + timerText : Text
+}
+class UIManager {
+    + messageText : Text
+    - Awake() : void
+    + ShowMessage(message : string) : void
+    - ClearMessage() : void
+}
+class ZombieAI {
+    + SetLocalTargetPoint() : void
+    + NewPoint() : void
+    + AttackMan(man : GameObject, damage : float) : void
+    + TakeDamage(dmg : int) : void
+}
+MonoBehaviour <|-- Ammo
+MonoBehaviour <|-- ButtonOutlineColorChanger
+IPointerEnterHandler <|.. ButtonOutlineColorChanger
+IPointerExitHandler <|.. ButtonOutlineColorChanger
+MonoBehaviour <|-- Car
+MonoBehaviour <|-- CarController
+MonoBehaviour <|-- DamageRedEffectHDRP
+MonoBehaviour <|-- EndSecondLevel
+MonoBehaviour <|-- FuelStorage
+MonoBehaviour <|-- GameManager
+MonoBehaviour <|-- GasCanister
+MonoBehaviour <|-- MainMenu
+MonoBehaviour <|-- PauseMenu
+MonoBehaviour <|-- Tablet
+MonoBehaviour <|-- TimeTrial
+MonoBehaviour <|-- UIManager
+MonoBehaviour <|-- ZombieAI
+@enduml
